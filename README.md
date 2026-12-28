@@ -12,14 +12,13 @@ analysis for cloud security".
   records for rolling-origin.
 - Category inference (Eq. 4): hybrid rule-based + Random Forest
   classifier over CPE tokens and TF-IDF descriptions.
-- Context-aware scoring (Eqs. 5–8): CVSS severity, EPSS percentile,
+- Context-aware scoring (Eqs. 5-8): CVSS severity, EPSS percentile,
   category prior, graph dependency, propagation exposure.
-- Propagation analysis (Eqs. 9–12): CVSS-derived privilege model,
+- Propagation analysis (Eqs. 9-12): CVSS-derived privilege model,
   Dijkstra over -log edge weights, Yen's top-K paths.
 - Evaluation: AP, ROC-AUC, top-k precision/recall/FPR/NDCG, paired
-  bootstrap, paired permutation, Benjamini–Hochberg, DeLong.
-- Baselines: CVSS-only, EPSS-only, threshold rule, CVSS+EPSS,
-  logistic regression, gradient-boosted trees, SSVC, NIST LEV.
+  bootstrap, paired permutation, DeLong.
+- Baselines: CVSS-only, EPSS-only, threshold rule, CVSS+EPSS, gradient-boosted trees, SSVC, NIST LEV.
 
 # Quick start
 
