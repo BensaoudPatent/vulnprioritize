@@ -1,0 +1,54 @@
+# VulnPrioritize configuration.
+# Values match Tables II, III and V of the manuscript.
+
+snapshots:
+  - "2022-12-31"
+  - "2023-12-31"
+  - "2024-12-31"
+horizon_months: 12
+
+# Architectural category weights (Table III)
+category_weights:
+  Database: 3.0
+  API: 2.7
+  Container: 2.5
+  Authentication: 2.5
+  Web: 2.0
+  Network: 2.0
+  System: 2.0
+  Other: 1.0
+
+categories:
+  - Database
+  - API
+  - Container
+  - Authentication
+  - Web
+  - Network
+  - System
+  - Other
+
+# Score weights (Table V, E1 configuration; λ4 = 0 in E1)
+lambda_e1:
+  cvss: 0.35
+  dep:  0.25
+  epss: 0.40
+  prop: 0.00
+
+# Tuned baselines (Table V)
+cvss_epss_weight_on_cvss: 0.45
+lr_C: 1.0
+gbt_n_estimators: 200
+gbt_max_depth: 6
+gbt_learning_rate: 0.05
+
+# Category classifier
+category_mu: 0.55
+category_n_trees: 300
+category_rf_max_depth: 25
+
+# Bootstrap / permutation
+n_bootstrap: 10000
+n_permutations: 10000
+alpha: 0.05
+random_seed: 42
