@@ -6,10 +6,10 @@ Implements the methodology described in "VulnPrioritize: Multi-Model
 vulnerability assessment with contextual dependency and attack path
 analysis for cloud security".
 
-## What this repository contains
+# What this repository contains
 
-- Data acquisition (Algorithm 1): snapshot-frozen NVD, EPSS and KEV
-  records for rolling-origin snapshots.
+- Data acquisition (Algorithm 1): frozen NVD, EPSS and KEV
+  records for rolling-origin.
 - Category inference (Eq. 4): hybrid rule-based + Random Forest
   classifier over CPE tokens and TF-IDF descriptions.
 - Context-aware scoring (Eqs. 5–8): CVSS severity, EPSS percentile,
@@ -21,15 +21,23 @@ analysis for cloud security".
 - Baselines: CVSS-only, EPSS-only, threshold rule, CVSS+EPSS,
   logistic regression, gradient-boosted trees, SSVC, NIST LEV.
 
-## Quick start
+# Quick start
 
-'''bash
+bash
 python -m venv .venv && source .venv/bin/activate
+
 pip install -e ".[dev]"
+
 make data            # download NVD, EPSS, KEV archives
+
 make snapshots       # Algorithm 1: build snapshot-frozen candidate sets
+
 make category        # train the hybrid category classifier
+
 make e1              # NVD-scale evaluation (E1)
+
 make e2              # deployment study (E2) - needs testbed artifacts
+
 make tables          # regenerate Tables from results/predictions.parquet
+
 make test
