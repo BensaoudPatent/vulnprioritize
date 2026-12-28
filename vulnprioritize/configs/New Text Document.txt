@@ -1,0 +1,28 @@
+# Representative sample of cloud-relevant CPE entries.
+# IMPORTANT: the manuscript reports 142 entries. Replace this file with
+# the full list from the paper's artifact before re-running E1.
+#
+# Format: <vendor>:<product>   (one per line; case-insensitive match)
+
+amazon:amazon_web_services
+amazon:aws_elastic_kubernetes_service
+microsoft:azure_active_directory
+microsoft:azure_kubernetes_service
+google:google_cloud_platform
+google:google_kubernetes_engine
+docker:docker
+docker:docker_engine
+kubernetes:kubernetes
+containerd:containerd
+nginx:nginx
+apache:http_server
+palletsprojects:flask
+tiangolo:fastapi
+postgresql:postgresql
+mongodb:mongodb
+redis:redis
+mysql:mysql
+keycloak:keycloak
+openid:openid_connect
+oauth:oauth
+openssl:openssl
